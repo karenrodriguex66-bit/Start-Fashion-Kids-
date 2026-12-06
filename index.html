@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Fashion Kids | Moda Infantil</title>
+  <style>
+    /* --- ESTILOS CSS --- */
+    :root {
+      --fondo: #FFFDF9;
+      --primario: #FF6B6B;
+      --secundario: #4ECDC4;
+      --amarillo: #FFE66D;
+      --texto: #2D3436;
+      --gris-suave: #F4F6F8;
+      --blanco: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    /* Encabezado y Navegación */
+    header {
+      background-color: var(--blanco);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primario);
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--secundario);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--texto);
+      margin: 0 12px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primario);
+    }
+
+    .btn-carrito {
+      background-color: var(--primario);
+      color: var(--blanco);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn-carrito:hover {
+      background-color: #e85555;
+      transform: scale(1.05);
+    }
+
+    /* Banner Principal (Hero) */
+    .hero {
+      background: linear-gradient(135deg, #FFE66D 0%, #FF6B6B 100%);
+      color: var(--blanco);
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 0.8rem;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .btn-explorar {
+      display: inline-block;
+      background-color: var(--blanco);
+      color: var(--primario);
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Contenedor Principal */
+    .contenedor {
+      max-width: 1150px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .titulo-seccion {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--texto);
+    }
+
+    /* Filtros */
+    .filtros {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-filtro {
+      background-color: var(--gris-suave);
+      border: 2px solid transparent;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-filtro.activo, .btn-filtro:hover {
+      background-color: var(--secundario);
+      color: var(--blanco);
+    }
+
+    /* Cuadrícula de Productos */
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .tarjeta {
+      background-color: var(--blanco);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-6px);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .tarjeta-info {
+      padding: 1.2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background-color: #E3F9F7;
+      color: #2B8A83;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .tarjeta h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .precio {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primario);
+      margin: 0.6rem 0 1rem;
+    }
+
+    .btn-agregar {
+      width: 100%;
+      background-color: var(--secundario);
+      color: var(--blanco);
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-agregar:hover {
+      background-color: #3bb5ad;
+    }
+
+    /* Sección Nosotros y Preguntas Frecuentes */
+    .info-extra {
+      background-color: var(--gris-suave);
+      padding: 3rem 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .caja-info {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--blanco);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .caja-info h2 {
+      color: var(--primario);
+      margin-bottom: 1rem;
+    }
+
+    .pregunta {
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 1rem;
+    }
+
+    .pregunta h4 {
+      color: var(--texto);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Ventana Modal del Carrito */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+    }
+
+    .modal-contenido {
+      background: var(--blanco);
+      padding: 2rem;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 450px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .item-carrito {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .btn-eliminar {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .total-carrito {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 1rem 0;
+      text-align: right;
+    }
+
+    .acciones-modal {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Pie de página */
+    footer {
+      background-color: var(--texto);
+      color: var(--blanco);
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="logo">Start <span>Fashion Kids</span></div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#informacion">Sobre la Marca</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="btn-carrito" onclick="abrirCarrito()">
+      🛒 Carrito (<span id="contador-carrito">0</span>)
+    </button>
+  </header>
+
+  <!-- BANNER PRINCIPAL -->
+  <section class="hero" id="inicio">
+    <h1>Start Fashion Kids</h1>
+    <p>Ropa divertida, vestidos encantadores y zapatos cómodos diseñados para acompañar cada aventura de niñas y niños.</p>
+    <a href="#catalogo" class="btn-explorar">Ver Colección</a>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="contenedor" id="catalogo">
+    <h2 class="titulo-seccion">Nuestra Colección Infantil</h2>
+
+    <!-- Botones de filtro con JavaScript -->
+    <div class="filtros">
+      <button class="btn-filtro activo" onclick="filtrarProductos('todos', this)">Todos</button>
+      <button class="btn-filtro" onclick="filtrarProductos('vestidos', this)">Vestidos</button>
+      <button class="btn-filtro" onclick="filtrarProductos('prendas', this)">Prendas Niño/Niña</button>
+      <button class="btn-filtro" onclick="filtrarProductos('zapatos', this)">Zapatos</button>
+    </div>
+
+    <div class="grid-productos" id="lista-productos">
+      <!-- Producto 1: Vestido -->
+      <div class="tarjeta" data-categoria="vestidos">
+        <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80" alt="Vestido Floral Primavera Niña">
+        <div class="tarjeta-info">
+          <div>
+            <span class="etiqueta">Vestidos • Niña</span>
+            <h3>Vestido Floral Primavera</h3>
+            <p>Tela fresca de algodón 100% ideal para fiestas y paseos.</p>
+          </div>
+          <div>
+            <div class="precio">$28.00</div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Vestido Floral Primavera', 28)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Producto 2: Prenda Niño -->
+      <div class="tarjeta" data-categoria="prendas">
+        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80" alt="Conjunto Casual Urbano Niño">
+        <div class="tarjeta-info">
+          <div>
+            <span class="etiqueta">Prendas • Niño</span>
+            <h3>Conjunto Casual Urbano</h3>
+            <p>Camiseta suave y pantalón resistente para jugar con total libertad.</p>
+          </div>
+          <div>
+            <div class="precio">$32.00</div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Conjunto Casual Urbano', 32)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Producto 3: Zapatos -->
+      <div class="tarjeta" data-categoria="zapatos">
+        <img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80" alt="Tenis Deportivos Kids">
+        <div class="tarjeta-info">
+          <div>
+            <span class="etiqueta">Zapatos • Unisex</span>
+            <h3>Tenis Deportivos Kids</h3>
+            <p>Suela antideslizante y plantilla acolchada para máxima comodidad.</p>
+          </div>
+          <div>
+            <div class="precio">$35.00</div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Tenis Deportivos Kids', 35)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+  
+      <!-- Producto 4: Vestido -->
+      <div class="tarjeta" data-categoria="vestidos">
+        <img 
+          src="https://images.pexels.com/photos/1620760/pexels-photo-1620760.jpeg?auto=compress&cs=tinysrgb&w=600" 
+          onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3661264/pexels-photo-3661264.jpeg?auto=compress&cs=tinysrgb&w=600';"
+          alt="Vestido Dulce Pastel">
+        <div class="tarjeta-info">
+          <div>
+            <span class="etiqueta">Vestidos • Niña</span>
+            <h3>Vestido Dulce Pastel</h3>
+            <p>Diseño ligero con detalles delicados y corte cómodo.</p>
+          </div>
+          <div>
+            <div class="precio">$30.00</div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Vestido Dulce Pastel', 30)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+  
+
+      <!-- Producto 5: Prenda Niña/Niño -->
+      <div class="tarjeta" data-categoria="prendas">
+        <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80" alt="Sudadera Aventura Kids">
+        <div class="tarjeta-info">
+          <div>
+            <span class="etiqueta">Prendas • Unisex</span>
+            <h3>Sudadera Aventura Kids</h3>
+            <p>Abrigo ligero y suave al tacto para días frescos.</p>
+          </div>
+          <div>
+            <div class="precio">$26.00</div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Sudadera Aventura Kids', 26)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Producto 6: Zapatos -->
+      <div class="tarjeta" data-categoria="zapatos">
+        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80" alt="Zapatillas Coloridas Junior">
+        <div class="tarjeta-info">
+          <div>
+            <span class="etiqueta">Zapatos • Niña y Niño</span>
+            <h3>Zapatillas Coloridas Junior</h3>
+            <p>Fáciles de poner, ligeras y duraderas para uso diario.</p>
+          </div>
+          <div>
+            <div class="precio">$34.00</div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Zapatillas Coloridas Junior', 34)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SECCIÓN INFORMATIVA / PREGUNTAS -->
+  <section class="info-extra" id="informacion">
+    <div class="caja-info">
+      <h2>Sobre Start Fashion Kids</h2>
+      <div class="pregunta">
+        <h4>¿Qué productos ofrece Start Fashion Kids?</h4>
+        <p>Ofrecemos ropa casual, vestidos para niñas, conjuntos para niños y calzado infantil cómodo y seguro.</p>
+      </div>
+      <div class="pregunta">
+        <h4>¿Cuál es el público objetivo de la marca?</h4>
+        <p>Niñas y niños de 2 a 12 años, enfocándonos en brindar telas suaves, durabilidad y diseños modernos para padres que buscan calidad y buen precio.</p>
+      </div>
+      <div class="pregunta">
+        <h4>¿Qué tallas manejamos?</h4>
+        <p>Contamos con tallas desde la 2T hasta la 12 en ropa y vestidos, y tallas del 20 al 35 en calzado infantil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DEL CARRITO -->
+  <div class="modal" id="modal-carrito">
+    <div class="modal-contenido">
+      <h2>Tu Carrito de Compras</h2>
+      <div id="items-carrito" style="margin-top: 1rem;"></div>
+      <div class="total-carrito">Total: $<span id="total-precio">0</span>.00</div>
+      <div class="acciones-modal">
+        <button class="btn-filtro" onclick="cerrarCarrito()">Seguir comprando</button>
+        <button class="btn-carrito" onclick="finalizarCompra()">Finalizar Compra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer id="contacto">
+    <p><strong>Start Fashion Kids</strong> -- Moda, Vestidos y Zapatos para Niñas y Niños</p>
+    <p>Contacto: ventas@startfashionkids.com | Tel: (809) 555-0199</p>
+    <p style="margin-top: 8px; font-size: 0.85rem;">&copy; 2026 Start Fashion Kids. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    let carrito = [];
+
+    // Filtrar productos por categoría
+    function filtrarProductos(categoria, boton) {
+      const botones = document.querySelectorAll('.btn-filtro');
+      botones.forEach(b => b.classList.remove('activo'));
+      boton.classList.add('activo');
+
+      const tarjetas = document.querySelectorAll('.tarjeta');
+      tarjetas.forEach(tarjeta => {
+        if (categoria === 'todos' || tarjeta.dataset.categoria === categoria) {
+          tarjeta.style.display = 'flex';
+        } else {
+          tarjeta.style.display = 'none';
+        }
+      });
+    }
+
+    // Agregar producto al carrito
+    function agregarAlCarrito(nombre, precio) {
+      carrito.push({ nombre, precio });
+      actualizarCarrito();
+      alert(`¡"${nombre}" se agregó al carrito de Start Fashion Kids!`);
+    }
+
+    // Eliminar producto del carrito
+    function eliminarDelCarrito(indice) {
+      carrito.splice(indice, 1);
+      actualizarCarrito();
+    }
+
+    // Actualizar vista del carrito y contador
+    function actualizarCarrito() {
+      const contador = document.getElementById('contador-carrito');
+      const contenedorItems = document.getElementById('items-carrito');
+      const totalElemento = document.getElementById('total-precio');
+
+      contador.textContent = carrito.length;
+      contenedorItems.innerHTML = '';
+
+      let total = 0;
+
+      if (carrito.length === 0) {
+        contenedorItems.innerHTML = '<p>Tu carrito está vacío.</p>';
+      } else {
+        carrito.forEach((item, index) => {
+          total += item.precio;
+          contenedorItems.innerHTML += `
+            <div class="item-carrito">
+              <span>${item.nombre} - <strong>$${item.precio}.00</strong></span>
+              <button class="btn-eliminar" onclick="eliminarDelCarrito(${index})">X</button>
+            </div>
+          `;
+        });
+      }
+
+      totalElemento.textContent = total;
+    }
+
+    // Abrir y cerrar ventana del carrito
+    function abrirCarrito() {
+      actualizarCarrito();
+      document.getElementById('modal-carrito').style.display = 'flex';
+    }
+
+    function cerrarCarrito() {
+      document.getElementById('modal-carrito').style.display = 'none';
+    }
+
+    // Simular compra finalizada
+    function finalizarCompra() {
+      if (carrito.length === 0) {
+        alert('Agrega al menos una prenda o zapato antes de finalizar la compra.');
+        return;
+      }
+      alert('¡Gracias por tu compra en Start Fashion Kids! Tu pedido ha sido registrado.');
+      carrito = [];
+      actualizarCarrito();
+      cerrarCarrito();
+    }
+  </script>
+
+</body>
+</html>
+
